@@ -1,0 +1,82 @@
+:root { --w: #fff; --y: #ff0; --pad: 14px; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--w); overflow: hidden; font-family: monospace; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+
+/* ---- Ventana pequeña ---- */
+#app { position: fixed; inset: 0; display: flex; gap: 18px; align-items: center; justify-content: center; padding: var(--pad); padding-top: max(var(--pad), env(safe-area-inset-top)); padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+#stage { position: relative; flex: 0 1 auto; width: min(100%, 440px, calc((100dvh - 2 * var(--pad)) * 4 / 3)); aspect-ratio: 4 / 3; border: 4px solid #fff; background: #000; overflow: hidden; }
+#preview, #game { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+#preview { object-fit: contain; image-rendering: pixelated; }
+[hidden] { display: none !important; }
+#panel { flex: 0 1 260px; display: flex; flex-direction: column; gap: 12px; min-width: 200px; }
+#title { margin: 0 0 4px; }
+.conn { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+#connHeart { width: 18px; height: 18px; background-size: contain; background-repeat: no-repeat; image-rendering: pixelated; flex: none; }
+#connHeart.blink { animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+dl { margin: 0; display: grid; gap: 8px; border: 4px solid #fff; padding: 10px 12px; }
+dl > div { display: flex; flex-direction: column; gap: 3px; }
+dt, dd { margin: 0; }
+nav { display: flex; flex-direction: column; gap: 6px; }
+
+/* Botones: caja negra con borde blanco; al apuntar/enfocar sale el corazón y el texto se vuelve amarillo, como en los menús del juego */
+.pbtn { position: relative; background: #000; border: 4px solid #fff; padding: 10px 12px 10px 38px; text-align: left; cursor: pointer; min-height: 44px; display: flex; align-items: center; touch-action: manipulation; }
+.pbtn::before { content: ''; position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: var(--heart) center / contain no-repeat; image-rendering: pixelated; opacity: 0; }
+.pbtn .y { display: none; }
+.pbtn:hover .y, .pbtn:focus-visible .y { display: block; }
+.pbtn:hover .w, .pbtn:focus-visible .w { display: none; }
+.pbtn:hover::before, .pbtn:focus-visible::before { opacity: 1; }
+.pbtn:hover, .pbtn:focus-visible { outline: none; border-color: var(--y); }
+.pbtn:active { transform: translateY(2px); }
+
+/* Pantallas estrechas (móvil vertical): el juego arriba, el panel debajo */
+@media (max-width: 720px), (orientation: portrait) {
+  #app { flex-direction: column; justify-content: flex-start; gap: 12px; }
+  #stage { width: min(100%, 440px, calc((100dvh - 330px) * 4 / 3)); min-width: 220px; }
+  #panel { flex: 0 0 auto; width: min(100%, 440px); }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  nav .pbtn { flex: 1 1 140px; }
+}
+
+/* ---- Pantalla completa ---- */
+body.full #app { padding: 0; gap: 0; display: block; }
+body.full #panel { display: none; }
+body.full #stage { position: fixed; inset: 0; width: auto; min-width: 0; max-width: none; aspect-ratio: auto; border: 0; z-index: 1; }
+#bBack { display: none; }
+body.full #bBack { display: flex; position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 30; min-height: 36px; padding: 6px 10px 6px 34px; opacity: .55; background: rgba(0,0,0,.6); }
+body.full #bBack:hover, body.full #bBack:focus-visible { opacity: 1; }
+#bBack::before { left: 10px; }
+
+/* ---- Controles táctiles (solo en pantallas táctiles; en PC no existen) ---- */
+#touch { display: none; }
+body.full.touch #touch { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; justify-content: space-between; align-items: flex-end; padding: 14px max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#touch > * { pointer-events: auto; touch-action: none; }
+.stick { position: relative; width: clamp(120px, 32vmin, 190px); aspect-ratio: 1; background: rgba(0,0,0,.42); border: 4px solid rgba(255,255,255,.75); box-shadow: inset 0 0 0 4px rgba(0,0,0,.35); }
+.stick.on { border-color: rgba(255,255,0,.9); }
+.stick .a { position: absolute; width: 15px; height: 9px; background: center / contain no-repeat; image-rendering: pixelated; opacity: .8; }
+.stick .up { top: 7px; left: calc(50% - 7px); } .stick .dn { bottom: 7px; left: calc(50% - 7px); transform: rotate(180deg); }
+.stick .lf { left: 4px; top: calc(50% - 5px); transform: rotate(-90deg); } .stick .rt { right: 4px; top: calc(50% - 5px); transform: rotate(90deg); }
+.knob { position: absolute; left: calc(50% - 18px); top: calc(50% - 18px); width: 36px; height: 36px; background: center / contain no-repeat; image-rendering: pixelated; pointer-events: none; }
+.btns { display: flex; gap: clamp(8px, 2.5vmin, 18px); align-items: flex-end; }
+.tb { width: clamp(56px, 15vmin, 84px); aspect-ratio: 1; padding: 0; background: rgba(0,0,0,.42) var(--glyph) center / 50% no-repeat; border: 4px solid rgba(255,255,255,.75); image-rendering: pixelated; touch-action: none; }
+.tb-x { margin-bottom: clamp(18px, 6vmin, 40px); } .tb-c { margin-bottom: clamp(8px, 3vmin, 20px); }
+.tb.on { background-color: rgba(255,255,255,.9); background-image: var(--glyph-on); border-color: var(--y); }
+/* Horizontal: los controles flotan sobre las franjas laterales, semitransparentes, sin tapar el centro */
+@media (orientation: landscape) { body.full.touch #touch { opacity: .6; } }
+/* Vertical: el juego arriba (4:3) y los controles en la zona libre de debajo */
+@media (orientation: portrait) {
+  body.full.touch #stage { inset: 0 0 auto 0; height: min(75vw, calc(100dvh - 190px)); border-bottom: 4px solid #333; }
+  body.full.touch #touch { top: min(75vw, calc(100dvh - 190px)); align-items: center; background: #000; opacity: 1; }
+  body.full.touch .tb-x, body.full.touch .tb-c { margin-bottom: 0; }
+  body.full.touch .btns { transform: translateY(-6px); }
+}
+
+/* ---- Diálogos ---- */
+#overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.82); padding: 16px; }
+.box { background: #000; border: 4px solid #fff; padding: 18px 20px; max-width: min(94vw, 520px); display: flex; flex-direction: column; gap: 10px; }
+.box p { margin: 0; }
+.orow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.orow .pbtn { flex: 1 1 150px; }
+@media (prefers-reduced-motion: reduce) { #connHeart.blink { animation: none; } }

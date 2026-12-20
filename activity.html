@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="ut-client-id" content="">
+<title>Undertale · Piedrín</title>
+<link rel="stylesheet" href="activity/shell.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Juego">
+    <img id="preview" src="activity/preview.png" alt="Vista previa">
+    <iframe id="game" title="Undertale" allow="autoplay; fullscreen; gamepad" hidden></iframe>
+  </section>
+  <aside id="panel">
+    <h1 id="title">UNDERTALE</h1>
+    <div class="conn"><i id="connHeart"></i><span id="connTxt"></span></div>
+    <dl>
+      <div><dt id="kName"></dt><dd id="uName"></dd></div>
+      <div><dt id="kSes"></dt><dd id="uSes"></dd></div>
+      <div><dt id="kSave"></dt><dd id="uSave"></dd></div>
+    </dl>
+    <nav>
+      <button id="bPlay" class="pbtn" type="button"></button>
+      <button id="bFull" class="pbtn" type="button"></button>
+      <button id="bExit" class="pbtn" type="button"></button>
+    </nav>
+  </aside>
+  <button id="bBack" class="pbtn" type="button"></button>
+  <div id="touch" aria-label="Controles"></div>
+  <div id="overlay" hidden><div id="oBox" class="box" role="dialog"></div></div>
+</main>
+<noscript>Activa JavaScript para jugar.</noscript>
+<script type="module" src="activity/shell.js"></script>
+</body>
+</html>

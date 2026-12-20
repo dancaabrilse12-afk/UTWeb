@@ -1,0 +1,17 @@
+{
+  "name": "utweb-discord-activity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UTWeb + Activity de Discord (shell, controles táctiles y sincronización de partida) para Cloudflare Pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/sync.test.mjs"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "^2.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
